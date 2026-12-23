@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pehan store</title>
+<meta name="description" content="Jual beli akun game dengan verifikasi pemilik website.">
+<style>
+/* ===== BISA DIUBAH: WARNA ===== */
+:root{--latar:#eef1f8;--kotak:#fff;--teks:#161b33;--utama:#3b30c9;--aksen:#b8f24a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Trebuchet MS',Verdana,sans-serif;background:var(--latar);color:var(--teks);line-height:1.5}
+header{background:var(--utama);color:#fff;padding:28px 5%}
+h1{font-size:clamp(1.8rem,7vw,3rem)}
+h2{margin:24px 0 10px}
+main{padding:0 5% 40px}
+nav,.aksi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+input,textarea,button{font:inherit;padding:10px 12px;border:1px solid #aab;border-radius:8px;max-width:100%}
+button{background:var(--utama);color:#fff;border:0;font-weight:bold;cursor:pointer}
+nav button,button.alt{background:var(--aksen);color:#161b33}
+form{display:grid;gap:8px;max-width:520px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.kartu{background:var(--kotak);border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.kartu img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+/* tampilan */
+header{background:linear-gradient(135deg,#1d1763,var(--utama));padding:0 5% 48px}
+.atas{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 5%;background:var(--kotak);box-shadow:0 2px 10px #0002}
+.atas nav{margin:0}
+.atas nav button{background:none;color:var(--utama);padding:8px 10px}
+header h1{padding-top:48px;line-height:1.15}
+main{max-width:1100px;margin:auto}
+form{background:var(--kotak);padding:20px;border-radius:14px;box-shadow:0 4px 18px #161b3314}
+.kartu{box-shadow:0 4px 18px #161b3314}
+footer{background:var(--teks);color:#fff;padding:24px 5%;text-align:center}
+</style>
+</head>
+<body>
+<div class="atas"><strong id="logo"></strong>
+  <nav>
+    <button onclick="buka('pasar')">Daftar akun</button>
+    <button onclick="buka('penjual')">Jual akun</button>
+    <button onclick="buka('pembeli')">Cari akun</button>
+    <button onclick="buka('pemilik')">Pemilik</button>
+  </nav>
+</div>
+<header>
+  <h1 id="namaWeb"></h1>
+  <p>Jual beli akun game dengan verifikasi pemilik. wajib pemilik kalau tidak mau tertipu</p>
+  <p id="kisaran"></p>
+</header>
+<main>
+
+<section id="pasar">
+  <h2>Penjual terpopuler</h2><div id="top" class="grid"></div>
+  <h2>Akun tersedia</h2><div id="daftar" class="grid"></div>
+</section>
+
+<section id="penjual" hidden>
+  <h2>Ajukan verifikasi penjual</h2>
+  <form id="fJual">
+    <input name="nama" placeholder="Nama penjual" required>
+    <input name="wa" type="tel" pattern="[0-9]{9,15}" placeholder="WhatsApp, contoh 628123456789" required>
+    <input name="akun" placeholder="Akun yang dijual (game dan judul)" required>
+    <textarea name="spek" placeholder="Spek: rank, skin, level. Jangan tulis password" required></textarea>
+    <input name="harga" type="number" min="1000" placeholder="Harga (Rp)" required>
+    <label>Foto akun <input name="foto" type="file" accept="image/*"></label>
+    <button>Kirim untuk diverifikasi</button>
+  </form>
+</section>
+
+<section id="pembeli" hidden>
+  <h2>Cari akun yang Anda mau</h2>
+  <form id="fBeli">
+    <input name="nama" placeholder="Nama Anda" required>
+    <input name="wa" type="tel" pattern="[0-9]{9,15}" placeholder="WhatsApp, contoh 628123456789" required>
+    <textarea name="ingin" placeholder="Akun seperti apa? Contoh: mythic skin" required></textarea>
+    <input name="budget" type="number" min="1000" placeholder="Budget maksimal (Rp)" required>
+    <button>Cari dan kirim permintaan</button>
+  </form>
+  <div id="cocok" class="grid" style="margin-top:14px"></div>
+</section>
+
+<section id="pemilik" hidden>
+  <h2>Panel pemilik</h2>
+  <form id="fMasuk">
+    <input name="email" type="email" placeholder="Email pemilik/admin" autocomplete="username" required>
+    <input name="password" type="password" placeholder="Kata sandi" autocomplete="current-password" required>
+    <button>Masuk</button>
+  </form>
+  <div id="panel" hidden>
+    <form id="fAtur">
+      <label>Biaya jasa (%) <input name="jasa" type="number" min="0" max="100" step="0.5"></label>
+      <label>Biaya lain (Rp) <input name="lain" type="number" min="0"></label>
+      <label>Nomor bantuan <input name="bantuan" type="tel"></label>
+      <label>Link bantuan <input name="link" type="url" placeholder="https://..."></label>
+      <button>Simpan pengaturan</button>
+    </form>
+    <h2>Semua akun</h2><div id="kelola" class="grid"></div>
+    <h2>Permintaan pembeli</h2><div id="minta" class="grid"></div>
+    <button class="alt" onclick="keluar()">Keluar</button>
+  </div>
+</section>
+
+<h2>Ada masalah?</h2>
+<p id="bantuan"></p>
+</main>
+<footer>&copy;pehan</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ===== ISI DARI SUPABASE (keduanya memang boleh terlihat) ===== */
+const SUPABASE_URL = "https://ofzxkidqaykbsxlhhfwl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_KEH4992CwnlOkhrijqQIjw_QXDdweUQ";   // JANGAN pernah pakai service_role / secret key
+const NAMA_WEB = "Pehan store";
+
+const $ = id => document.getElementById(id);
+const rp = n => "Rp" + Math.round(n).toLocaleString("id-ID");
+const aman = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const isi = f => Object.fromEntries(new FormData(f));
+let db, atur = {jasa:0, lain:0, bantuan:"", link:""}, publik = [], peran = null;
+
+function buka(id){ ["pasar","penjual","pembeli","pemilik"].forEach(s => $(s).hidden = s !== id); }
+const total = h => Number(h) * (1 + atur.jasa / 100) + Number(atur.lain);
+const kartu = (a,extra="") => `<div class="kartu">
+  ${a.foto ? `<img src="${aman(a.foto)}" alt="Foto akun">` : ""}
+  <h3>${aman(a.akun)}</h3><p>${aman(`${a.akun}, dijual oleh ${a.nama}. Spek: ${a.spek}.`)}</p>
+  <strong>${rp(total(a.harga))}</strong> <small>termasuk biaya</small>${extra}</div>`;
+function cek(r){ if (r.error) { alert("Gagal: " + r.error.message); throw r.error; } return r.data; }
+
+async function tampil(){
+  atur = cek(await db.from("atur").select("*").single());
+  publik = cek(await db.from("akun_publik").select("*"));
+  const ada = publik.filter(a => a.status === "Tersedia"), h = ada.map(a => total(a.harga));
+  $("kisaran").textContent = h.length ? `Harga akun dari ${rp(Math.min(...h))} sampai ${rp(Math.max(...h))}` : "Belum ada akun tersedia.";
+  const jual = {};
+  publik.forEach(a => { const p = jual[a.nama] ||= {nama:a.nama, laku:0, iklan:0}; p.iklan++; if (a.status === "Terjual") p.laku++; });
+  $("top").innerHTML = Object.values(jual).sort((x,y) => y.laku - x.laku || y.iklan - x.iklan).slice(0,3)
+    .map(p => `<div class="kartu"><h3>${aman(p.nama)}</h3><p>${p.laku} terjual, ${p.iklan} akun terverifikasi</p></div>`).join("") || "<p>Belum ada penjual terverifikasi.</p>";
+  $("daftar").innerHTML = ada.map(a => kartu(a)).join("") || "<p>Belum ada akun.</p>";
+  const b = String(atur.bantuan).replace(/\D/g,"");
+  $("bantuan").innerHTML = `Telepon <a href="tel:+${b}">+${b}</a> atau <a href="https://wa.me/${b}">chat WhatsApp</a>` +
+    (/^https?:\/\//.test(atur.link) ? ` atau <a href="${aman(atur.link)}" target="_blank" rel="noopener">buka link bantuan</a>` : "");
+  if (!peran) return;
+  const semua = cek(await db.from("akun").select("*").order("id"));
+  $("kelola").innerHTML = semua.map(a => kartu(a, `<p>Status: ${aman(a.status)}<br>WA penjual: ${aman(a.wa)}</p><div class="aksi">
+    ${a.status === "Menunggu" ? `<button onclick="ubah(${a.id},'Tersedia')">Verifikasi</button>` : ""}
+    ${a.status === "Tersedia" ? `<button onclick="ubah(${a.id},'Terjual')">Tandai terjual</button>` : ""}
+    <button class="alt" onclick="hapus(${a.id})">Hapus</button></div>`)).join("");
+  const m = cek(await db.from("minta").select("*"));
+  $("minta").innerHTML = m.map(x => `<div class="kartu"><h3>${aman(x.nama)}</h3><p>${aman(x.ingin)}</p><p>Budget ${rp(x.budget)}<br>WA: ${aman(x.wa)}</p></div>`).join("");
+}
+async function ubah(id,status){ cek(await db.from("akun").update({status}).eq("id",id)); tampil(); }
+async function hapus(id){ if (confirm("Hapus akun ini?")) { cek(await db.from("akun").delete().eq("id",id)); tampil(); } }
+
+async function periksa(){
+  const { data:{ user } } = await db.auth.getUser();
+  peran = null;
+  if (user) peran = cek(await db.from("staf").select("peran").eq("user_id",user.id).maybeSingle())?.peran || null;
+  $("fMasuk").hidden = !!peran; $("panel").hidden = !peran; $("fAtur").hidden = peran !== "pemilik";
+  if (!peran) $("kelola").innerHTML = $("minta").innerHTML = "";
+  await tampil();
+  if (peran === "pemilik") for (const k of ["jasa","lain","bantuan","link"]) $("fAtur")[k].value = atur[k];
+}
+async function keluar(){ await db.auth.signOut(); periksa(); }
+
+$("fMasuk").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, { error } = await db.auth.signInWithPassword(isi(f));
+  f.reset();
+  if (error) return alert("Email atau kata sandi salah.");
+  await periksa();
+  if (!peran) { await db.auth.signOut(); alert("Akun ini bukan pemilik atau admin."); }
+};
+$("fAtur").onsubmit = async e => {
+  e.preventDefault();
+  const d = isi(e.target);
+  cek(await db.from("atur").update({...d, jasa:+d.jasa, lain:+d.lain}).eq("id",1));
+  alert("Tersimpan."); tampil();
+};
+$("fJual").onsubmit = e => {
+  e.preventDefault();
+  const f = e.target, d = isi(f), file = f.foto.files[0];
+  delete d.foto;
+  if (file && file.size > 250000) return alert("Foto maksimal 250 KB.");
+  const kirim = async foto => { cek(await db.from("akun").insert({...d, harga:+d.harga, foto})); f.reset(); alert("Terkirim. Tunggu verifikasi."); };
+  if (!file) return kirim("");
+  const r = new FileReader(); r.onload = () => kirim(r.result); r.readAsDataURL(file);
+};
+$("fBeli").onsubmit = async e => {
+  e.preventDefault();
+  const d = isi(e.target);
+  cek(await db.from("minta").insert({...d, budget:+d.budget}));
+  const kata = d.ingin.toLowerCase().split(/\W+/).filter(k => k.length > 2);
+  const hasil = publik.filter(a => a.status === "Tersedia" && total(a.harga) <= d.budget && kata.some(k => (a.akun + " " + a.spek).toLowerCase().includes(k)));
+  $("cocok").innerHTML = hasil.map(a => kartu(a)).join("") || "<p>Belum ada yang cocok. Permintaan sudah dicatat.</p>";
+};
+
+$("namaWeb").textContent = $("logo").textContent = NAMA_WEB;
+if (SUPABASE_URL.startsWith("https://")) { db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); periksa(); }
+else { $("kisaran").textContent = "Supabase belum diatur."; document.querySelectorAll("form button").forEach(b => b.disabled = true); }
+</script>
+</body>
+</html>
